@@ -1,0 +1,59 @@
+<section class="page">
+  <header class="page-header">
+    <h2>Préstamos</h2>
+    <p>Relaciona un libro con un estudiante.</p>
+  </header>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <form class="form-grid" (ngSubmit)="save()">
+    <label>Fecha préstamo
+      <input type="datetime-local" [(ngModel)]="form.fechaPrestamo" name="fechaPrestamo" required />
+    </label>
+    <label>Fecha devolución
+      <input type="datetime-local" [(ngModel)]="form.fechaDevolucion" name="fechaDevolucion" />
+    </label>
+    <label>Libro
+      <select [(ngModel)]="form.idLibro" name="idLibro" required>
+        <option [ngValue]="0" disabled>Seleccione</option>
+        <option *ngFor="let l of libros" [ngValue]="l.id">{{ l.titulo }}</option>
+      </select>
+    </label>
+    <label>Estudiante
+      <select [(ngModel)]="form.idEstudiante" name="idEstudiante" required>
+        <option [ngValue]="0" disabled>Seleccione</option>
+        <option *ngFor="let e of estudiantes" [ngValue]="e.id">{{ e.nombre }} {{ e.apellido }}</option>
+      </select>
+    </label>
+    <div class="actions">
+      <button type="submit">{{ editing ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" class="secondary" *ngIf="editing" (click)="cancel()">Cancelar</button>
+    </div>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Préstamo</th>
+        <th>Devolución</th>
+        <th>Libro</th>
+        <th>Estudiante</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.id }}</td>
+        <td>{{ item.fechaPrestamo | date:'short' }}</td>
+        <td>{{ item.fechaDevolucion ? (item.fechaDevolucion | date:'short') : 'Pendiente' }}</td>
+        <td>{{ item.libro?.titulo || item.idLibro }}</td>
+        <td>{{ item.estudiante ? (item.estudiante.nombre + ' ' + item.estudiante.apellido) : item.idEstudiante }}</td>
+        <td class="row-actions">
+          <button type="button" (click)="edit(item)">Editar</button>
+          <button type="button" class="danger" (click)="remove(item.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

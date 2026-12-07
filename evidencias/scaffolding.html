@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Evidencia scaffolding</title>
+<style>body{margin:0;background:#0c0c0c;font:13px Consolas,monospace;color:#cccccc}
+.bar{background:#1f1f1f;color:#fff;padding:8px 14px;font:13px Segoe UI,sans-serif}
+pre{margin:0;padding:12px 16px;white-space:pre-wrap}.p{color:#f9f1a5}.ok{color:#16c60c}.db{color:#61d6d6}</style></head>
+<body><div class="bar">Salida de dotnet aspnet-codegenerator 8.0.7 - backend/BibliotecaApi - 06/12/2026</div><pre><span class="p">PS BibliotecaApi&gt; dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 8.0.11</span>
+<span class="ok">info : Se agregó PackageReference para la versión &quot;8.0.11&quot; del paquete &quot;Microsoft.EntityFrameworkCore.SqlServer&quot; al archivo &quot;backend\BibliotecaApi\BibliotecaApi.csproj&quot;.</span>
+
+<span class="p">PS BibliotecaApi&gt; dotnet aspnet-codegenerator controller -name CategoriasController -async -api -m Categoria -dc BibliotecaContext -outDir Controllers</span>
+Building project ...
+Finding the generator &#x27;controller&#x27;...
+Running the generator &#x27;controller&#x27;...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: &#x27;Categoria&#x27;
+
+<span class="db">Using database provider &#x27;Pomelo.EntityFrameworkCore.MySql&#x27;!</span>
+
+<span class="ok">Added Controller : &#x27;\Controllers\CategoriasController.cs&#x27;.</span>
+RunTime 00:00:08.05
+
+<span class="p">PS BibliotecaApi&gt; dotnet aspnet-codegenerator controller -name AutoresController -async -api -m Autor -dc BibliotecaContext -outDir Controllers</span>
+Building project ...
+Finding the generator &#x27;controller&#x27;...
+Running the generator &#x27;controller&#x27;...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: &#x27;Autor&#x27;
+
+<span class="db">Using database provider &#x27;Pomelo.EntityFrameworkCore.MySql&#x27;!</span>
+
+<span class="ok">Added Controller : &#x27;\Controllers\AutoresController.cs&#x27;.</span>
+RunTime 00:00:13.97
+
+<span class="p">PS BibliotecaApi&gt; dotnet aspnet-codegenerator controller -name LibrosController -async -api -m Libro -dc BibliotecaContext -outDir Controllers</span>
+Building project ...
+Finding the generator &#x27;controller&#x27;...
+Running the generator &#x27;controller&#x27;...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: &#x27;Libro&#x27;
+
+<span class="db">Using database provider &#x27;Pomelo.EntityFrameworkCore.MySql&#x27;!</span>
+
+<span class="ok">Added Controller : &#x27;\Controllers\LibrosController.cs&#x27;.</span>
+RunTime 00:00:07.62
+
+<span class="p">PS BibliotecaApi&gt; dotnet aspnet-codegenerator controller -name EstudiantesController -async -api -m Estudiante -dc BibliotecaContext -outDir Controllers</span>
+Building project ...
+Finding the generator &#x27;controller&#x27;...
+Running the generator &#x27;controller&#x27;...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: &#x27;Estudiante&#x27;
+
+<span class="db">Using database provider &#x27;Pomelo.EntityFrameworkCore.MySql&#x27;!</span>
+
+<span class="ok">Added Controller : &#x27;\Controllers\EstudiantesController.cs&#x27;.</span>
+RunTime 00:00:07.10
+
+<span class="p">PS BibliotecaApi&gt; dotnet aspnet-codegenerator controller -name PrestamosController -async -api -m Prestamo -dc BibliotecaContext -outDir Controllers</span>
+Building project ...
+Finding the generator &#x27;controller&#x27;...
+Running the generator &#x27;controller&#x27;...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: &#x27;Prestamo&#x27;
+
+<span class="db">Using database provider &#x27;Pomelo.EntityFrameworkCore.MySql&#x27;!</span>
+
+<span class="ok">Added Controller : &#x27;\Controllers\PrestamosController.cs&#x27;.</span>
+RunTime 00:00:07.16
+</pre></body></html>

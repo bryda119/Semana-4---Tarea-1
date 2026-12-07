@@ -1,0 +1,59 @@
+<section class="page">
+  <header class="page-header">
+    <h2>Libros</h2>
+    <p>Catálogo relacionado con categoría y autor.</p>
+  </header>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <form class="form-grid" (ngSubmit)="save()">
+    <label>Título
+      <input [(ngModel)]="form.titulo" name="titulo" required />
+    </label>
+    <label>ISBN
+      <input [(ngModel)]="form.isbn" name="isbn" required />
+    </label>
+    <label>Categoría
+      <select [(ngModel)]="form.idCategoria" name="idCategoria" required>
+        <option [ngValue]="0" disabled>Seleccione</option>
+        <option *ngFor="let c of categorias" [ngValue]="c.id">{{ c.nombre }}</option>
+      </select>
+    </label>
+    <label>Autor
+      <select [(ngModel)]="form.idAutor" name="idAutor" required>
+        <option [ngValue]="0" disabled>Seleccione</option>
+        <option *ngFor="let a of autores" [ngValue]="a.id">{{ a.nombre }} {{ a.apellido }}</option>
+      </select>
+    </label>
+    <div class="actions">
+      <button type="submit">{{ editing ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" class="secondary" *ngIf="editing" (click)="cancel()">Cancelar</button>
+    </div>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Título</th>
+        <th>ISBN</th>
+        <th>Categoría</th>
+        <th>Autor</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.id }}</td>
+        <td>{{ item.titulo }}</td>
+        <td>{{ item.isbn }}</td>
+        <td>{{ item.categoria?.nombre || item.idCategoria }}</td>
+        <td>{{ item.autor ? (item.autor.nombre + ' ' + item.autor.apellido) : item.idAutor }}</td>
+        <td class="row-actions">
+          <button type="button" (click)="edit(item)">Editar</button>
+          <button type="button" class="danger" (click)="remove(item.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

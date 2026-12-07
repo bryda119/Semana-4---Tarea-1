@@ -1,0 +1,68 @@
+PS BibliotecaApi> dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 8.0.11
+info : Se agregó PackageReference para la versión "8.0.11" del paquete "Microsoft.EntityFrameworkCore.SqlServer" al archivo "backend\BibliotecaApi\BibliotecaApi.csproj".
+
+PS BibliotecaApi> dotnet aspnet-codegenerator controller -name CategoriasController -async -api -m Categoria -dc BibliotecaContext -outDir Controllers
+Building project ...
+Finding the generator 'controller'...
+Running the generator 'controller'...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: 'Categoria'
+
+Using database provider 'Pomelo.EntityFrameworkCore.MySql'!
+
+Added Controller : '\Controllers\CategoriasController.cs'.
+RunTime 00:00:08.05
+
+PS BibliotecaApi> dotnet aspnet-codegenerator controller -name AutoresController -async -api -m Autor -dc BibliotecaContext -outDir Controllers
+Building project ...
+Finding the generator 'controller'...
+Running the generator 'controller'...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: 'Autor'
+
+Using database provider 'Pomelo.EntityFrameworkCore.MySql'!
+
+Added Controller : '\Controllers\AutoresController.cs'.
+RunTime 00:00:13.97
+
+PS BibliotecaApi> dotnet aspnet-codegenerator controller -name LibrosController -async -api -m Libro -dc BibliotecaContext -outDir Controllers
+Building project ...
+Finding the generator 'controller'...
+Running the generator 'controller'...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: 'Libro'
+
+Using database provider 'Pomelo.EntityFrameworkCore.MySql'!
+
+Added Controller : '\Controllers\LibrosController.cs'.
+RunTime 00:00:07.62
+
+PS BibliotecaApi> dotnet aspnet-codegenerator controller -name EstudiantesController -async -api -m Estudiante -dc BibliotecaContext -outDir Controllers
+Building project ...
+Finding the generator 'controller'...
+Running the generator 'controller'...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: 'Estudiante'
+
+Using database provider 'Pomelo.EntityFrameworkCore.MySql'!
+
+Added Controller : '\Controllers\EstudiantesController.cs'.
+RunTime 00:00:07.10
+
+PS BibliotecaApi> dotnet aspnet-codegenerator controller -name PrestamosController -async -api -m Prestamo -dc BibliotecaContext -outDir Controllers
+Building project ...
+Finding the generator 'controller'...
+Running the generator 'controller'...
+
+Minimal hosting scenario!
+Attempting to figure out the EntityFramework metadata for the model and DbContext: 'Prestamo'
+
+Using database provider 'Pomelo.EntityFrameworkCore.MySql'!
+
+Added Controller : '\Controllers\PrestamosController.cs'.
+RunTime 00:00:07.16
+

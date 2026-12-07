@@ -1,0 +1,20 @@
+<div class="layout">
+  <header class="topbar">
+    <a routerLink="/" class="logo">
+      <img src="logo-uniandes.png" alt="Universidad UNIANDES" />
+      <span>Biblioteca</span>
+    </a>
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/categorias" routerLinkActive="active">Categorías</a>
+      <a routerLink="/autores" routerLinkActive="active">Autores</a>
+      <a routerLink="/libros" routerLinkActive="active">Libros</a>
+      <a routerLink="/estudiantes" routerLinkActive="active">Estudiantes</a>
+      <a routerLink="/prestamos" routerLinkActive="active">Préstamos</a>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>

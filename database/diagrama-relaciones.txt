@@ -1,0 +1,38 @@
+Diagrama entidad-relación — Biblioteca Universitaria
+=====================================================
+
+┌──────────────────────┐         ┌──────────────────────┐
+│     Categorias       │         │       Autores        │
+├──────────────────────┤         ├──────────────────────┤
+│ PK Id                │         │ PK Id                │
+│    Nombre            │         │    Nombre            │
+│    Descripcion       │         │    Apellido          │
+│    Estado            │         │    Pais              │
+│    FechaRegistro     │         │    Email             │
+└──────────┬───────────┘         └──────────┬───────────┘
+           │ 1                              │ 1
+           │                                │
+           │ N                              │ N
+           ▼                                ▼
+        ┌──────────────────────────────────────────┐
+        │                 Libros                   │
+        ├──────────────────────────────────────────┤
+        │ PK Id                                    │
+        │    Titulo                                │
+        │    Isbn                                  │
+        │ FK IdCategoria ──► Categorias.Id         │
+        │ FK IdAutor ──────► Autores.Id            │
+        └──────────────────────┬───────────────────┘
+                               │ 1
+                               │
+                               │ N
+                               ▼
+┌──────────────────────┐    ┌──────────────────────────────┐
+│     Estudiantes      │    │          Prestamos           │
+├──────────────────────┤    ├──────────────────────────────┤
+│ PK Id                │◄───│ FK IdEstudiante              │
+│    Nombre            │ 1  │ PK Id                        │
+│    Apellido          │  N │    FechaPrestamo             │
+│    Matricula         │    │    FechaDevolucion           │
+│    Email             │    │ FK IdLibro ──► Libros.Id     │
+└──────────────────────┘    └──────────────────────────────┘

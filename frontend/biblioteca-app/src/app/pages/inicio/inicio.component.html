@@ -1,0 +1,23 @@
+<section class="hero">
+  <p class="brand">Biblioteca Universitaria</p>
+  <h1>Gestión de préstamos académicos</h1>
+  <p class="lead">
+    Consulta el catálogo de libros y gestiona los préstamos a estudiantes
+    de forma rápida y ordenada.
+  </p>
+  <div class="cta">
+    <a routerLink="/libros">Ver libros</a>
+    <a routerLink="/prestamos" class="ghost">Registrar préstamo</a>
+  </div>
+</section>
+
+<section class="relations">
+  <h2>Modelo relacional</h2>
+  <p>Cinco entidades conectadas por claves foráneas.</p>
+  <ul>
+    <li><strong>Categoria</strong> 1 — N <strong>Libro</strong></li>
+    <li><strong>Autor</strong> 1 — N <strong>Libro</strong></li>
+    <li><strong>Libro</strong> 1 — N <strong>Prestamo</strong></li>
+    <li><strong>Estudiante</strong> 1 — N <strong>Prestamo</strong></li>
+  </ul>
+</section>

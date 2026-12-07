@@ -1,0 +1,50 @@
+<section class="page">
+  <header class="page-header">
+    <h2>Categorías</h2>
+    <p>Clasificación de los libros de la biblioteca.</p>
+  </header>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <form class="form-grid" (ngSubmit)="save()">
+    <label>Nombre
+      <input [(ngModel)]="form.nombre" name="nombre" required />
+    </label>
+    <label>Descripción
+      <input [(ngModel)]="form.descripcion" name="descripcion" required />
+    </label>
+    <label class="check">Estado activo
+      <input type="checkbox" [(ngModel)]="form.estado" name="estado" />
+    </label>
+    <div class="actions">
+      <button type="submit">{{ editing ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" class="secondary" *ngIf="editing" (click)="cancel()">Cancelar</button>
+    </div>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.id }}</td>
+        <td>{{ item.nombre }}</td>
+        <td>{{ item.descripcion }}</td>
+        <td>{{ item.estado ? 'Activa' : 'Inactiva' }}</td>
+        <td>{{ item.fechaRegistro | date:'short' }}</td>
+        <td class="row-actions">
+          <button type="button" (click)="edit(item)">Editar</button>
+          <button type="button" class="danger" (click)="remove(item.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
